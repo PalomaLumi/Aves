@@ -57,6 +57,7 @@ public class Censo {
         this.observador = observador; // Atribui o observador
     }
 
+   
     // Construtor sem Observador (menos recomendado, mas mantido se necessário)
     public Censo(double direcaoNavegacao, double velocidadeNavegacao, double velocidadeVento,
                  double direcaoVento, double pressao, double latitude, double longitude,
