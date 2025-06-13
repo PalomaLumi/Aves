@@ -7,7 +7,7 @@ Professora: Karen
 Descrição do Projeto
 Este projeto é um protótipo de um sistema de software desenvolvido em Java para o registro de censos de aves marinhas realizados em plataformas embarcadas (navios). O sistema permite que observadores cadastrados façam login, registrem novos censos com dados ambientais detalhados e realizem diferentes tipos de leituras de contagem de espécies.
 
-A aplicação foi desenvolvida como um protótipo para a disciplina de (Nome da Disciplina) e utiliza uma interface de console para interação com o usuário.
+A aplicação foi desenvolvida como um protótipo para a disciplina de Programação Orientada à Objeto e utiliza uma interface de console para interação com o usuário.
 
 Funcionalidades Principais
 Autenticação de Usuários: Sistema de login e cadastro para observadores.
