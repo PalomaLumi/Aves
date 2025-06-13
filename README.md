@@ -1,7 +1,7 @@
 # Aves
 projeto POO
 Sistema de Registro de Censo de Aves Marinhas em Plataforma Embarcada
-Autora: Paloa Lumi Costa 
+Autora: PaloMa Lumi Costa 
 Disciplina: POO
 Professora: Karen
 Descrição do Projeto
