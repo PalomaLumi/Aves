@@ -44,18 +44,20 @@ public class CensoDAO implements OperacoesDAO<Censo> {
     public boolean pesquisar(Censo c) {
         return censos.contains(c);
     }
+    
+    
 
-    public void listar() {
-        if (censos.isEmpty()) {
-            System.out.println("Nenhum censo registrado.");
-            return;
-        }
-        System.out.println("--- Lista de Censos Registrados ---");
-        for (Censo c : censos) {
-            System.out.println(c);
-        }
-        System.out.println("-----------------------------------");
-    }
+//    public void listar() {
+//        if (censos.isEmpty()) {
+//            System.out.println("Nenhum censo registrado.");
+//            return;
+//        }
+//        System.out.println("--- Lista de Censos Registrados ---");
+//        for (Censo c : censos) {
+//            System.out.println(c);
+//        }
+//        System.out.println("-----------------------------------");
+//    }
 
 
      //Retorna null se a pessoa dona do cod nao esta no cadastro

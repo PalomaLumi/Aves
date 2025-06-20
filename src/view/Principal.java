@@ -17,7 +17,7 @@ import model.ObservadorDAO; // Importar ObservadorDAO
 /**
  * Classe principal para interacao via console do sistema de registro de censo de aves marinhas.
  * Responsavel por toda a entrada e saida de dados.
- * * @author lumi
+ * * @author lumi   
  */
 public class Principal {
     public static void main(String[] args) {
@@ -33,12 +33,24 @@ public class Principal {
 
         // Loop de Login
         while (observadorLogado == null) {
-            System.out.println("\n--- LOGIN ---");
-            System.out.print("Email (login): ");
-            String email = scanner.nextLine();
-            System.out.print("Senha: ");
-            String senha = scanner.nextLine();
-
+            
+            System.out.println("\n--- Jah possui cadastro?---");
+            String resposta = scanner.nextLine().trim().toLowerCase();
+             if (resposta.equals("n")) {
+                    cadastrarNovoUsuario(scanner, usuarioDAO, observadorDAO);
+                    System.out.println("\n--- LOGIN ---");
+                    System.out.print("Email (login): ");
+                    String email = scanner.nextLine();
+                    System.out.print("Senha: ");
+                    String senha = scanner.nextLine(); 
+            }
+                    System.out.println("\n--- LOGIN ---");
+                    System.out.print("Email (login): ");
+                    String email = scanner.nextLine();
+                    System.out.print("Senha: ");
+                    String senha = scanner.nextLine();           
+                      
+           
             Usuario usuarioAutenticado = usuarioDAO.autenticar(email, senha);
 
             if (usuarioAutenticado != null) {
@@ -51,13 +63,12 @@ public class Principal {
                 }
             } else {
                 System.out.println("Email ou senha incorretos. Tente novamente.");
-                System.out.print("Deseja cadastrar um novo usuario? (s/n): ");
-                String resposta = scanner.nextLine().trim().toLowerCase();
-                if (resposta.equals("s")) {
-                    cadastrarNovoUsuario(scanner, usuarioDAO, observadorDAO);
+                
                 }
             }
         }
+        
+       
 
         // Loop principal do menu
         while (true) {
@@ -376,7 +387,7 @@ public class Principal {
             scanner.nextLine(); // Consumir a nova linha
             Censo censoParaCancelar = censoDAO.PesquisarByCod(cod);
             if (censoParaCancelar == null) {
-                System.out.println("Censo com código " + cod + " nao encontrado para cancelamento.");
+                System.out.println("Censo com codigo " + cod + " nao encontrado para cancelamento.");
                 return;
             }
             if ("Cancelado".equals(censoParaCancelar.getStatusCenso())) {

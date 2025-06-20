@@ -16,12 +16,22 @@ public class Observador {
      * Construtor para criar um novo observador.
      * @param nome O nome do observador.
      * @param usuario O objeto Usuario associado a este observador.
+     * @param instituicao
+     * @param experiencia
      */
-    public Observador(String nome, Usuario usuario) {
+    public Observador(String nome, Usuario usuario, String instituicao, int experiencia) {
         this.nome = nome;
         this.usuario = usuario;
+        this.experiencia= experiencia; // número de vezes que já embarcou       
+        this.instituicao=instituicao;
     }
-
+    
+     public Observador(String nome, Usuario usuario) {
+        this.nome = nome;
+        this.usuario = usuario;
+        this.instituicao = "Nao informada"; // Valor padrão
+        this.experiencia = 0;
+    }
     // Getters e Setters
     public String getNome() {
         return nome;

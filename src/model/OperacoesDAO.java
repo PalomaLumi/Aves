@@ -1,6 +1,8 @@
 // model/OperacoesDAO.java
 package model;
 
+import java.util.ArrayList;
+
 /**
  * Interface genérica para operações de Data Access Object (DAO).
  * Define as operações básicas de CRUD (Create, Read, Update, Delete).
@@ -35,4 +37,6 @@ public interface OperacoesDAO <T> {
      * @return O objeto encontrado, ou null se não for encontrado.
      */
     public T buscar (Object o);
+    
+  ArrayList<T> lista();
 } 
