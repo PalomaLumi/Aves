@@ -217,20 +217,67 @@ public class Principal1 {
             System.out.print("Profundidade (metros): ");
             double profundidade = scanner.nextDouble();
             scanner.nextLine(); // Consumir a nova linha
+            ///--------------------
+           
+            // Coleta de leituras seguidoras
+            Leitura seguidoras = null;
+            System.out.print("Deseja registrar leitura de aves seguidoras? (s/n): ");
+            if (scanner.nextLine().trim().equalsIgnoreCase("s")) {
+                System.out.print("Especie (seguidoras): ");
+                String especieSeg = scanner.nextLine();
+                System.out.print("Contagem (seguidoras): ");
+                int contagemSeg = scanner.nextInt();
+                scanner.nextLine(); // Consumir a nova linha
+                seguidoras = new Leitura(especieSeg, contagemSeg);
+            }
 
-            Leitura seguidoras = coletarLeitura("seguidoras");
-            Leitura continuo = coletarLeitura("continuas");
+            // Coleta de leituras continuas
+            Leitura continuo = null;
+            System.out.print("Deseja registrar leitura de aves continuas? (s/n): ");
+            if (scanner.nextLine().trim().equalsIgnoreCase("s")) {
+                System.out.print("Especie (continuo): ");
+                String especieCont = scanner.nextLine();
+                System.out.print("Contagem (continuo): ");
+                int contagemCont = scanner.nextInt();
+                scanner.nextLine(); // Consumir a nova linha
+                continuo = new Leitura(especieCont, contagemCont);
+            }
 
+            // Coleta de leituras instantâneas (ate 10)
             Leitura[] instantaneo = new Leitura[10];
             for (int i = 0; i < 10; i++) {
                 System.out.print("Deseja registrar leitura instantânea " + (i + 1) + "? (s/n): ");
                 if (scanner.nextLine().trim().equalsIgnoreCase("s")) {
-                    instantaneo[i] = coletarLeitura("Instantânea " + (i + 1));
+                    System.out.print("Especie (Instantânea " + (i + 1) + "): ");
+                    String especieInst = scanner.nextLine();
+                    System.out.print("Contagem (Instantânea " + (i + 1) + "): ");
+                    int contagemInst = scanner.nextInt();
+                    scanner.nextLine(); // Consumir a nova linha
+                    instantaneo[i] = new Leitura(especieInst, contagemInst);
                 } else {
-                    instantaneo[i] = null;
+                    instantaneo[i] = null; 
                 }
             }
 
+           
+            ///---------------
+            
+            
+            
+            
+//            Leitura seguidoras = coletarLeitura("seguidoras");
+//            Leitura continuo = coletarLeitura("continuas");
+//
+//            Leitura[] instantaneo = new Leitura[10];
+//            for (int i = 0; i < 10; i++) {
+//                System.out.print("Deseja registrar leitura instantânea " + (i + 1) + "? (s/n): ");
+//                if (scanner.nextLine().trim().equalsIgnoreCase("s")) {
+//                    instantaneo[i] = coletarLeitura("Instantânea " + (i + 1));
+//                } else {
+//                    instantaneo[i] = null;
+//                }
+//            }
+//;
             Censo censo = new Censo(direcaoNavegacao, velocidadeNavegacao, velocidadeVento, direcaoVento,
                                     pressao, latitude, longitude, profundidade,
                                     seguidoras, continuo);

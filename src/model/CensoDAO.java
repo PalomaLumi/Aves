@@ -45,7 +45,9 @@ public class CensoDAO implements OperacoesDAO<Censo> {
         return censos.contains(c);
     }
     
-    
+    public ArrayList<Censo> listar() {
+        return this.censos; // Retorna a lista completa
+    }
 
 //    public void listar() {
 //        if (censos.isEmpty()) {

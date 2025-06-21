@@ -38,5 +38,5 @@ public interface OperacoesDAO <T> {
      */
     public T buscar (Object o);
     
-  ArrayList<T> lista();
+  //ArrayList<T> lista();
 } 

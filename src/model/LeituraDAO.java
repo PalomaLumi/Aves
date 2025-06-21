@@ -1,6 +1,6 @@
 // model/LeituraDAO.java
 package model;
-
+import model.Leitura;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Objects;
@@ -49,7 +49,6 @@ public class LeituraDAO implements OperacoesDAO<Leitura> {
     public boolean excluir(Leitura leitura) {
         return leiturasRegistradas.remove(leitura);
     }
-
     @Override
     public Leitura buscar(Object o) {
         if (o instanceof Integer) {
@@ -69,7 +68,7 @@ public class LeituraDAO implements OperacoesDAO<Leitura> {
         }
         return null;
     }
-
+   
     /**
      * Retorna uma lista imutável de todas as leituras registradas.
      * @return Uma lista de Leitura.
@@ -94,11 +93,10 @@ public class LeituraDAO implements OperacoesDAO<Leitura> {
         }
         return false;
     }
-
     /**
      * Retorna uma cópia imutável da lista de leituras registradas.
      * @return Uma lista imutável de Leituras.
-     */
+    */     
     public ArrayList<Leitura> getLeiturasRegistradas() {
         return new ArrayList<>(leiturasRegistradas);
     }

@@ -5,6 +5,13 @@
         <group>
             <file>file:/C:/ADS/POO/Avistagem_Aves_Marinhas_4/Aves/src/model/Censo.java</file>
             <file>file:/C:/ADS/POO/Avistagem_Aves_Marinhas_4/Aves/src/view/Principal.java</file>
+            <file>file:/C:/ADS/POO/Avistagem_Aves_Marinhas_4/Aves/src/model/CensoDAO.java</file>
+            <file>file:/C:/ADS/POO/Avistagem_Aves_Marinhas_4/Aves/src/model/EspeciesDAO.java</file>
+            <file>file:/C:/ADS/POO/Avistagem_Aves_Marinhas_4/Aves/src/view/Principal1.java</file>
+            <file>file:/C:/ADS/POO/Avistagem_Aves_Marinhas_4/Aves/src/model/ObservadorDAO.java</file>
+            <file>file:/C:/ADS/POO/Avistagem_Aves_Marinhas_4/Aves/src/model/Observador.java</file>
+            <file>file:/C:/ADS/POO/Avistagem_Aves_Marinhas_4/Aves/src/model/OperacoesDAO.java</file>
+            <file>file:/C:/ADS/POO/Avistagem_Aves_Marinhas_4/Aves/src/model/LeituraDAO.java</file>
         </group>
     </open-files>
 </project-private>
