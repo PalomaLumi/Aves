@@ -3,7 +3,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 package model;
-
+import model.Usuario;
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
@@ -33,13 +33,13 @@ public class Censo {
     private Leitura seguidoras;
     private Leitura continuo;
     private Leitura[] instantaneo = new Leitura[10];
-    private String statusCenso; //atributo: "Concluido", "Cancelado"
-    private Observador observador; // Novo atributo: o observador que registrou o censo
+    //private String statusCenso; //atributo: "Concluido", "Cancelado"
+    private Usuario observador; // Novo atributo: o observador que registrou o censo
 
     // Construtor principal
     public Censo(double direcaoNavegacao, double velocidadeNavegacao, double velocidadeVento,
                  double direcaoVento, double pressao, double latitude, double longitude,
-                 double profundidade, Leitura seguidoras, Leitura continuo, Observador observador) {
+                 double profundidade, Leitura seguidoras, Leitura continuo, Usuario observador) {
         this.codigo = proximoCodigo++;
         this.data = LocalDate.now();
         this.hora = LocalTime.now();
