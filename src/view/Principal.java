@@ -23,12 +23,12 @@ public class Principal {
         System.out.println("--- Sistema de Registro de Censo de Aves Marinhas ---");
         
         // 1. Inicia o processo de login
-        UsuarioController usuarioController = new UsuarioController();
-        Usuario usuarioAutenticado = usuarioController.autenticar();
+        UsuarioControler usuarioController = new UsuarioControler();
+        Usuario usuarioAutenticado = usuarioController.iniciar(); 
         
         // 2. Se o login foi um sucesso, inicia o sistema principal
         if (usuarioAutenticado != null) {
-            CensoController censoController = new CensoController(usuarioAutenticado);
+            CensoControler censoController = new CensoControler(usuarioAutenticado);
             censoController.iniciar();
         }
         

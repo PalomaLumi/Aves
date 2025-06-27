@@ -12,6 +12,7 @@ package control;
 import java.util.ArrayList;
 import model.Censo;
 import model.CensoDAO;
+import model.Especies;
 import model.EspeciesDAO;
 import model.Usuario;
 import view.CensoView;
@@ -31,7 +32,7 @@ public class CensoControler {
      * Construtor que inicializa o controller com suas dependências.
      * @param usuarioLogado O usuário que foi autenticado e está realizando as operações.
      */
-    public CensoController(Usuario usuarioLogado) {
+    public CensoControler(Usuario usuarioLogado) {
         this.view = new CensoView();
         this.censoDAO = new CensoDAO();
         this.especiesDAO = new EspeciesDAO();
@@ -42,7 +43,7 @@ public class CensoControler {
      * Inicia o loop principal do menu de gerenciamento de censos.
      */
     public void iniciar() {
-        view.exibirMensagem("Sessão iniciada para: " + usuarioLogado.getUsername());
+        view.exibirMensagem("Sessao iniciada para: " + usuarioLogado.getUsername());
 
         while (true) {
             int opcao = view.exibirMenuPrincipal();
@@ -63,9 +64,9 @@ public class CensoControler {
                 case 5:
                     excluirCenso();
                     break;
-                case 6:
-                    cancelarCenso();
-                    break;
+//                case 6:
+//                    cancelarCenso();
+//                    break;
                 case 7:
                     listarEspecies();
                     break;
@@ -87,7 +88,7 @@ public class CensoControler {
 
         if (novoCenso != null) {
             censoDAO.inserir(novoCenso);
-            view.exibirMensagem("Censo registrado com sucesso! Código: " + novoCenso.getCodigo());
+            view.exibirMensagem("Censo registrado com sucesso! Codigo: " + novoCenso.getCodigo());
         } else {
             view.exibirMensagem("Registro de censo cancelado.");
         }
@@ -99,24 +100,24 @@ public class CensoControler {
     }
 
     private void pesquisarCenso() {
-        int codigo = view.solicitarCodigo("Digite o código do censo a pesquisar: ");
+        int codigo = view.solicitarCodigo("Digite o codigo do censo a pesquisar: ");
         if (codigo != -1) {
             Censo censo = censoDAO.pesquisarPorCodigo(codigo);
             view.exibirCenso(censo);
         } else {
-            view.exibirMensagem("Entrada de código inválida.");
+            view.exibirMensagem("Entrada de codigo invalida.");
         }
     }
 
     private void editarCenso() {
-        int codigo = view.solicitarCodigo("Digite o código do censo a editar: ");
+        int codigo = view.solicitarCodigo("Digite o codigo do censo a editar: ");
         if (codigo == -1) {
-            view.exibirMensagem("Entrada de código inválida.");
+            view.exibirMensagem("Entrada de codigo invalida.");
             return;
         }
 
         if (censoDAO.pesquisarPorCodigo(codigo) == null) {
-            view.exibirMensagem("Censo com código " + codigo + " não encontrado.");
+            view.exibirMensagem("Censo com codigo " + codigo + " nao encontrado.");
             return;
         }
         
@@ -130,14 +131,14 @@ public class CensoControler {
                 view.exibirMensagem("Falha ao editar censo.");
             }
         } else {
-            view.exibirMensagem("Edição cancelada.");
+            view.exibirMensagem("Edicao cancelada.");
         }
     }
 
     private void excluirCenso() {
-        int codigo = view.solicitarCodigo("Digite o código do censo a excluir: ");
+        int codigo = view.solicitarCodigo("Digite o codigo do censo a excluir: ");
         if (codigo == -1) {
-            view.exibirMensagem("Entrada de código inválida.");
+            view.exibirMensagem("Entrada de codigo invalida.");
             return;
         }
         
@@ -145,33 +146,35 @@ public class CensoControler {
         
         if (censoParaExcluir != null) {
             if (censoDAO.excluir(censoParaExcluir)) {
-                view.exibirMensagem("Censo excluído com sucesso!");
+                view.exibirMensagem("Censo excluido com sucesso!");
             } else {
                 view.exibirMensagem("Falha ao excluir censo.");
             }
         } else {
-            view.exibirMensagem("Censo não encontrado.");
+            view.exibirMensagem("Censo nao encontrado.");
         }
     }
 
-    private void cancelarCenso() {
-        int codigo = view.solicitarCodigo("Digite o código do censo para marcar como CANCELADO: ");
-         if (codigo == -1) {
-            view.exibirMensagem("Entrada de código inválida.");
-            return;
-        }
-
-        if (censoDAO.cancelarCenso(codigo)) {
-            view.exibirMensagem("Censo " + codigo + " marcado como CANCELADO.");
-        } else {
-            view.exibirMensagem("Não foi possível cancelar o censo (código não encontrado).");
-        }
-    }
-
-    private void listarEspecies() {
-        view.exibirMensagem("\n--- Espécies Cadastradas ---");
-        // A maneira ideal seria o DAO retornar a lista e a View formatar,
-        // mas, por simplicidade, mantemos a chamada direta.
-        especiesDAO.listar();
-    }
+//    private void cancelarCenso() {
+//        int codigo = view.solicitarCodigo("Digite o código do censo para marcar como CANCELADO: ");
+//         if (codigo == -1) {
+//            view.exibirMensagem("Entrada de código inválida.");
+//            return;
+//        }
+//
+//        if (censoDAO.cancelarCenso(codigo)) {
+//            view.exibirMensagem("Censo " + codigo + " marcado como CANCELADO.");
+//        } else {
+//            view.exibirMensagem("Não foi possível cancelar o censo (código não encontrado).");
+//        }
+//    };
+private void listarEspecies() {
+    // 1. O Controller pede a lista de OBJETOS para o DAO.
+    // A variável agora guarda uma lista de Especies, não de Strings.
+    ArrayList<Especies> listaCompleta = especiesDAO.listar();
+    
+    // 2. O Controller entrega a lista de OBJETOS para a View, 
+    // que agora tem um método que sabe como exibi-los.
+    view.exibirListaDeEspecies(listaCompleta);
+}
 }

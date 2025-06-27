@@ -29,7 +29,7 @@ public class CensoDAO implements OperacoesDAO<Censo> {
     }
 
     // Construtor privado para Singleton
-    private CensoDAO() {
+    public CensoDAO() {
         // Pode pré-carregar alguns censos de exemplo aqui se quiser
     }
 
@@ -63,7 +63,7 @@ public class CensoDAO implements OperacoesDAO<Censo> {
 
 
      //Retorna null se a pessoa dona do cod nao esta no cadastro
-    public Censo PesquisarByCod(int cod){
+    public Censo pesquisarPorCodigo(int cod){
         for (Censo c : censos) { // Loop for-each é mais idiomático
             if (c.getCodigo() == cod) return c;
         }
@@ -71,16 +71,18 @@ public class CensoDAO implements OperacoesDAO<Censo> {
     }
 
 
-    public boolean editar(int cod, Censo novosDados){
-        Censo c = PesquisarByCod(cod);
-        if (c != null){
-            c.setCenso(novosDados); // Chama o método na própria classe Censo para copiar os dados
-            System.out.println("Censo " + cod + " editado com sucesso.");
-            return true;
-        }
-        System.out.println("Erro: Censo com código " + cod + " não encontrado para edição.");
-        return false;
+   public boolean editar(int codigo, Censo novosDados) {
+    // 1. Encontra o censo original que precisa ser atualizado
+    Censo censoOriginal = pesquisarPorCodigo(codigo);
+
+    if (censoOriginal != null) {
+        // 2. Chama o método para copiar os dados de forma segura
+        censoOriginal.setCenso(novosDados);
+        return true;
     }
+    
+    return false; // Retorna falso se não encontrou o censo para editar
+}
 
     @Override
     public boolean excluir(Censo c) {
@@ -96,7 +98,7 @@ public class CensoDAO implements OperacoesDAO<Censo> {
     public Censo buscar(Object o) {
         if (o instanceof Integer) {
             int cod = (Integer) o;
-            return PesquisarByCod(cod);
+            return pesquisarPorCodigo(cod);
         }
         if (o instanceof Censo) {
             Censo censoBusca = (Censo) o;
@@ -114,14 +116,14 @@ public class CensoDAO implements OperacoesDAO<Censo> {
      * @param cod O código do censo a ser cancelado.
      * @return true se o censo foi cancelado com sucesso, false caso contrário.
      */
-    public boolean cancelarCenso(int cod) {
-        Censo censo = PesquisarByCod(cod);
-        if (censo != null) {
-            censo.cancelarCenso(); // Chama o método na própria classe Censo
-            System.out.println("Censo " + cod + " cancelado com sucesso.");
-            return true;
-        }
-        System.out.println("Erro: Censo com código " + cod + " não encontrado para cancelamento.");
-        return false;
-    }
+//    public boolean cancelarCenso(int cod) {
+//        Censo censo = pesquisarPorCodigo(cod);
+//        if (censo != null) {
+//            censo.cancelarCenso(); // Chama o método na própria classe Censo
+//            System.out.println("Censo " + cod + " cancelado com sucesso.");
+//            return true;
+//        }
+//        System.out.println("Erro: Censo com código " + cod + " não encontrado para cancelamento.");
+//        return false;
+//    };
 }

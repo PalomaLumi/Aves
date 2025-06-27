@@ -10,11 +10,10 @@ package model;
 import java.util.Objects;
 
 public class Leitura {
-    private int id; // ID para uso em DAOs globais, se necessário
+    private int id; // Não sei se precisa
     private String especie;
     private int contagem;
-    private String status; // Novo atributo: "realizada" ou "cancelada"
-
+    private String status; // Não sei se precisa
     // Construtor principal para leituras normais
     public Leitura(String especie, int contagem) {
         this.especie = especie;

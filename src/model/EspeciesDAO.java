@@ -24,7 +24,7 @@ public class EspeciesDAO implements OperacoesDAO<Especies> {
     }
 
     // Construtor privado que inicializa a lista com algumas espécies pré-cadastradas
-    private EspeciesDAO() {
+    public EspeciesDAO() {
         this.especiesCadastradas = new ArrayList<>();
         // Adicionando algumas espécies para teste
         // Formato: nomeCientifico, nomePopular, limiteNorte, limiteSul
@@ -91,7 +91,7 @@ public class EspeciesDAO implements OperacoesDAO<Especies> {
      * Isso permite que outras partes do código leiam a lista sem modificá-la diretamente.
      * @return Uma lista imutável de Especies.
      */
-    public ArrayList<Especies> getEspeciesCadastradas() {
-        return new ArrayList<>(especiesCadastradas); // Retorna uma cópia
+    public ArrayList<Especies> listar() {
+        return new ArrayList<>(this.especiesCadastradas);
     }
-}
+ }

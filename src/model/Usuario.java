@@ -10,17 +10,17 @@ import java.util.Objects;
 public class Usuario {
     private String login; // no nosso caso é o email
     private String senha;
-    private String tipo; // Ex: "comum", "admin"
+    private String tipo; //Administrador ou Observador ( para permissoes ainda nao implementei...)
 
     /**
-     * Construtor padrão. Define o tipo como "comum".
+     * Construtor padrão. Define o tipo como Observador
      */
     public Usuario() {
-        this.tipo = "comum";
+        this.tipo = "Observador"; // e se for o adm? entra com dois construtores diferentes ?
     }
 
     /**
-     * Construtor para criar um usuário com login e senha. Define o tipo como "comum".
+     * Construtor para criar um usuário com login e senha. Define o tipo como "Observador".
      * @param login O email do usuário, usado como login.
      * @param senha A senha do usuário.
      */
@@ -34,7 +34,7 @@ public class Usuario {
      * Construtor para criar um usuário com login, senha e tipo.
      * @param login O email do usuário, usado como login.
      * @param senha A senha do usuário.
-     * @param tipo O tipo de usuário (ex: "comum", "admin").
+     * @param tipo O tipo de usuário.
      */
     public Usuario(String login, String senha, String tipo) {
         this.login = login;
@@ -84,5 +84,9 @@ public class Usuario {
     @Override
     public int hashCode() {
         return Objects.hash(login);
+    }
+
+    public String getUsername() {
+       return this.login;
     }
 }

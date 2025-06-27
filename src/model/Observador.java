@@ -29,8 +29,9 @@ public class Observador {
      public Observador(String nome, Usuario usuario) {
         this.nome = nome;
         this.usuario = usuario;
-        this.instituicao = "Nao informada"; // Valor padrão
         this.experiencia = 0;
+        this.instituicao = "Nao informada"; // Valor padrão
+        
     }
     // Getters e Setters
     public String getNome() {
@@ -73,7 +74,7 @@ public class Observador {
         this.nome = novosDados.getNome();
         this.experiencia = novosDados.getExperiencia();
         this.instituicao = novosDados.getInstituicao();
-        this.usuario = novosDados.getUsuario(); // Pode precisar de lógica mais profunda se Usuario for complexo
+        this.usuario = novosDados.getUsuario(); // como chamar o usuario?
     }
 
     @Override
