@@ -8,7 +8,7 @@ package model;
  */
 public class Observador {
     private String nome;
-    private int experiencia; // número de vezes que já embarcou
+    private String experiencia; // número de vezes que já embarcou
     private String instituicao;
     private Usuario usuario;
 
@@ -19,7 +19,7 @@ public class Observador {
      * @param instituicao
      * @param experiencia
      */
-    public Observador(String nome, Usuario usuario, String instituicao, int experiencia) {
+    public Observador(String nome, String instituicao, String experiencia) {
         this.nome = nome;
         this.usuario = usuario;
         this.experiencia= experiencia; // número de vezes que já embarcou       
@@ -29,7 +29,7 @@ public class Observador {
      public Observador(String nome, Usuario usuario) {
         this.nome = nome;
         this.usuario = usuario;
-        this.experiencia = 0;
+        this.experiencia = "iniciante";
         this.instituicao = "Nao informada"; // Valor padrão
         
     }
@@ -42,11 +42,11 @@ public class Observador {
         this.nome = nome;
     }
 
-    public int getExperiencia() {
+    public String getExperiencia() {
         return experiencia;
     }
 
-    public void setExperiencia(int experiencia) {
+    public void setExperiencia(String experiencia) {
         this.experiencia = experiencia;
     }
 

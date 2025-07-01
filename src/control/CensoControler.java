@@ -16,6 +16,7 @@ import model.Especies;
 import model.EspeciesDAO;
 import model.Usuario;
 import view.CensoView;
+import model.TipoUsuario; 
 
 /**
  * Controller responsável por orquestrar o fluxo de gerenciamento de Censos.
@@ -110,50 +111,68 @@ public class CensoControler {
     }
 
     private void editarCenso() {
-        int codigo = view.solicitarCodigo("Digite o codigo do censo a editar: ");
-        if (codigo == -1) {
-            view.exibirMensagem("Entrada de codigo invalida.");
-            return;
-        }
+    // --- BLOCO DE PERMISSÃO ADICIONADO ---
+    // 1. Verifica se o usuário logado NÃO é um ADMIN.
+    if (this.usuarioLogado.getTipo() != TipoUsuario.ADMIN) {
+        // 2. Se não for, exibe uma mensagem de acesso negado e encerra o método.
+        view.exibirMensagem("ERRO: Acesso negado. Apenas administradores podem editar censos.");
+        return; 
+    }
+    // --- FIM DO BLOCO DE PERMISSÃO ---
 
-        if (censoDAO.pesquisarPorCodigo(codigo) == null) {
-            view.exibirMensagem("Censo com codigo " + codigo + " nao encontrado.");
-            return;
-        }
-        
-        view.exibirMensagem("Insira os novos dados para o censo " + codigo + ":");
-        Censo novosDados = view.coletarDadosCenso(this.usuarioLogado);
-        
-        if (novosDados != null) {
-            if (censoDAO.editar(codigo, novosDados)) {
-                view.exibirMensagem("Censo editado com sucesso!");
-            } else {
-                view.exibirMensagem("Falha ao editar censo.");
-            }
-        } else {
-            view.exibirMensagem("Edicao cancelada.");
-        }
+    // 3. Se o usuário for um ADMIN, o resto do código executa normalmente.
+    int codigo = view.solicitarCodigo("Digite o código do censo a editar: ");
+    if (codigo == -1) {
+        view.exibirMensagem("Entrada de código inválida.");
+        return;
     }
 
-    private void excluirCenso() {
-        int codigo = view.solicitarCodigo("Digite o codigo do censo a excluir: ");
-        if (codigo == -1) {
-            view.exibirMensagem("Entrada de codigo invalida.");
-            return;
-        }
-        
-        Censo censoParaExcluir = censoDAO.pesquisarPorCodigo(codigo);
-        
-        if (censoParaExcluir != null) {
-            if (censoDAO.excluir(censoParaExcluir)) {
-                view.exibirMensagem("Censo excluido com sucesso!");
-            } else {
-                view.exibirMensagem("Falha ao excluir censo.");
-            }
-        } else {
-            view.exibirMensagem("Censo nao encontrado.");
-        }
+    if (censoDAO.pesquisarPorCodigo(codigo) == null) {
+        view.exibirMensagem("Censo com código " + codigo + " não encontrado.");
+        return;
     }
+    
+    view.exibirMensagem("Insira os novos dados para o censo " + codigo + ":");
+    Censo novosDados = view.coletarDadosCenso(this.usuarioLogado);
+    
+    if (novosDados != null) {
+        if (censoDAO.editar(codigo, novosDados)) {
+            view.exibirMensagem("Censo editado com sucesso!");
+        } else {
+            view.exibirMensagem("Falha ao editar censo.");
+        }
+    } else {
+        view.exibirMensagem("Edição cancelada.");
+    }
+}
+
+   private void excluirCenso() {
+    // --- BLOCO DE PERMISSÃO ADICIONADO ---
+    if (this.usuarioLogado.getTipo() != TipoUsuario.ADMIN) {
+        view.exibirMensagem("ERRO: Acesso negado. Apenas administradores podem excluir censos.");
+        return;
+    }
+    // --- FIM DO BLOCO DE PERMISSÃO ---
+
+    // Se o usuário for um ADMIN, o resto do código executa normalmente.
+    int codigo = view.solicitarCodigo("Digite o código do censo a excluir: ");
+    if (codigo == -1) {
+        view.exibirMensagem("Entrada de código inválida.");
+        return;
+    }
+    
+    Censo censoParaExcluir = censoDAO.pesquisarPorCodigo(codigo);
+    
+    if (censoParaExcluir != null) {
+        if (censoDAO.excluir(censoParaExcluir)) {
+            view.exibirMensagem("Censo excluído com sucesso!");
+        } else {
+            view.exibirMensagem("Falha ao excluir censo.");
+        }
+    } else {
+        view.exibirMensagem("Censo não encontrado.");
+    }
+}
 
 //    private void cancelarCenso() {
 //        int codigo = view.solicitarCodigo("Digite o código do censo para marcar como CANCELADO: ");

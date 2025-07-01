@@ -3,6 +3,7 @@ package model;
 
 import java.util.ArrayList;
 import java.util.Collections;
+import model.TipoUsuario; 
 
 /**
  * DAO para gerenciar operacoes CRUD de objetos Usuario.
@@ -16,8 +17,8 @@ public class UsuarioDAO implements OperacoesDAO<Usuario> {
     private final ArrayList<Usuario> usuarios = new ArrayList<>();
     
     public UsuarioDAO() {
-        usuarios.add(new Usuario("admin@example.com", "admin123", "admin"));
-        usuarios.add(new Usuario("user@example.com", "user123", "Observador"));
+    Observador adminProfile = new Observador("Admin do Sistema","Sistema", "N/A");
+    usuarios.add(new Usuario("admin", "admin123", TipoUsuario.ADMIN, adminProfile));
     }
 
     // --- MÉTODOS DA INTERFACE OPERACOESDAO ---
@@ -67,14 +68,22 @@ public class UsuarioDAO implements OperacoesDAO<Usuario> {
     /**
      * Este método também é específico e não vem da interface.
      */
-    public boolean cadastrar(String login, String senha) {
-        if (buscar(login) != null) {
-            return false; 
-        }
-        Usuario novoUsuario = new Usuario(login, senha, "Observador"); // Supondo um construtor
-        this.inserir(novoUsuario); // Reutiliza o método da própria classe
-        return true;
+ public boolean cadastrar(String login, String senha, TipoUsuario tipo, String nome, String instituicao, String experiencia) {
+    if (buscar(login) != null) {
+        return false; // Usuário já existe.
     }
+    
+    // 1. Cria primeiro o objeto de perfil do observador
+    Observador novoPerfil = new Observador(nome, instituicao, experiencia);
+    
+    // 2. Cria o objeto de usuário, passando o perfil recém-criado
+    Usuario novoUsuario = new Usuario(login, senha, tipo, novoPerfil);
+    
+    // 3. Insere o usuário (que contém o perfil) na lista
+    this.inserir(novoUsuario);
+    
+    return true;
+}
     
     //Listar Usuario
     public ArrayList<Usuario> listar() {

@@ -242,8 +242,8 @@ public void exibirListaDeEspecies(ArrayList<Especies> listaDeEspecies) {
         // Usamos os getters para exibir cada informacao
         System.out.println("  -> Nome Comum: " + especie.getNomeCientifico());
         System.out.println("  -> Nome Cientifico: " + especie.getNomePopular());
-        System.out.println("  -> Status de Conservacao: " + especie.getLimiteN()); 
-        System.out.println("  -> Status de Conservacao: " + especie.getLimiteS());
+        System.out.println("  -> Limite Norte: " + especie.getLimiteN()); 
+        System.out.println("  -> Limite Sul: " + especie.getLimiteS());
         
         
     }

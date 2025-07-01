@@ -7,7 +7,7 @@ package control;
 import model.Usuario;
 import model.UsuarioDAO;
 import view.UsuarioView;
-
+import model.TipoUsuario; 
 /**
  * Controller responsavel por gerenciar todo o fluxo de autenticacao e
  * cadastro de usuarios. Ele atua como o "portao de entrada" para o sistema.
@@ -60,11 +60,11 @@ public class UsuarioControler {
      public Usuario processarLogin() {
         // 1. Pede os dados para a View 
         String[] credenciais = usuarioView.solicitarCredenciais();
-        String username = credenciais[0];
-        String password = credenciais[1];
+        String login = credenciais[0];
+        String senha= credenciais[1];
 
         // 2. Tenta autenticar usando o DAO
-        Usuario usuarioAutenticado = usuarioDAO.autenticar(username, password);
+        Usuario usuarioAutenticado = usuarioDAO.autenticar(login, senha);
 
         // 3. Verifica o resultado e informa o usuario através da View
         if (usuarioAutenticado != null) {
@@ -82,29 +82,35 @@ public class UsuarioControler {
     private void processarCadastro() {
         // 1. Pede os dados para a View
         String[] dados = usuarioView.solicitarDadosCadastro();
-        String username = dados[0];
-        String password = dados[1];
-        String confirmPassword = dados[2];
+        String login = dados[0];
+        String senha = dados[1];
+        String nome = dados[2];
+	String instituicao = dados[3];
+    	String experiencia = dados[4];
+    	String tipoOpcao = dados[5];
+        
 
-        // 2. Aplica as regras de negócio
-        if (username.isEmpty() || password.isEmpty()) {
-            usuarioView.exibirMensagem("Nome de usuario e senha nao podem ser vazios.");
-            return; // Encerra o método aqui
+        // 2. Controller processa e valida os dados
+        if (login.isEmpty() || senha.isEmpty() || nome.isEmpty()) {
+            usuarioView.exibirMensagem("Login, senha e nome sao OBRIGATORIOS!!");
+            return;
         }
 
-        if (!password.equals(confirmPassword)) {
-            usuarioView.exibirMensagem("As senhas nao coincidem. Tente novamente.");
-            return; // Encerra o método aqui
-        }
-
-        // 3. Chama o DAO para tentar salvar
-        boolean sucesso = usuarioDAO.cadastrar(username, password);
-
-        // 4. Pede para a View mostrar o resultado
-        if (sucesso) {
-            usuarioView.exibirMensagem("Usuario '" + username + "' cadastrado com sucesso! Agora voce pode fazer login.");
+        TipoUsuario tipo;
+        if (tipoOpcao.equals("1")) {
+            tipo = TipoUsuario.ADMIN;
         } else {
-            usuarioView.exibirMensagem("Falha no cadastro. O nome de usuario '" + username + "' ja existe.");
+            tipo = TipoUsuario.COMUM;
+        }
+
+        // 3. Controller chama o novo método do DAO com todos os dados
+        boolean sucesso = usuarioDAO.cadastrar(login, senha, tipo, nome, instituicao, experiencia);
+
+        // 4. Controller informa o resultado para a View
+        if (sucesso) {
+            usuarioView.exibirMensagem("Usuário '" + login + "' cadastrado com sucesso!");
+        } else {
+            usuarioView.exibirMensagem("Falha no cadastro. O login '" + login + "' já está em uso.");
         }
     }
 }
