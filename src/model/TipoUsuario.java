@@ -5,10 +5,11 @@
 package model;
 
 /**
- *
+ *Enum com os tipo de usuarios do sistema * 
+ * ADMIN é usuario master que pode editar e excluir dados dos censos: futuro, autoriza cadastras espécies ...
+ * COMUM apenas observador, não acessa alteraçoes 
  * @author lumi
  */
 public enum TipoUsuario {
-  ADMIN, COMUM
-          
+  ADMIN, COMUM          
 }

@@ -3,21 +3,18 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 package model;
-import model.Usuario;
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 import java.util.Objects;
 import java.util.ArrayList;
-import static javax.ws.rs.core.Response.status;
 
 /**
  *Esta classe encapsula aos dados coletados  nos censos realizados a cada uma hora durante a navegação
  * Sao tomados dados oceanograficose parametros de navegação, e após são realizados os censos para identificação e contagem das aves.
+ * NAO IMPLEMENTEI , MAS DEPOIS PENSEI MELHOR E DADOS DE NAVEGAÇÃO DEVEM SER UMA CLASSE SEPARADA 
  * @author lumi
  */
-
-// model/Censo.java
 
 public class Censo {
    /**
@@ -25,8 +22,8 @@ public class Censo {
      */
     private static int proximoCodigo = 1; // Para gerar codigos unicos
     private final int codigo; // Adicionar um código unico para cada censo
-    private LocalDate data;
-    private LocalTime hora;
+    private final LocalDate data;
+    private final LocalTime hora;
     private double direcaoNavegacao;
     private double velocidadeNavegacao;
     private double velocidadeVento;
@@ -39,13 +36,12 @@ public class Censo {
     private ArrayList<Leitura> leiturasContinuo = new ArrayList<>();
     private ArrayList<Leitura> leiturasInstantaneas = new ArrayList<>();
     
-    //private String statusCenso; //A classe usuario é automaticamente o observador, quem loga , é o observador 1
+   //A classe usuario é automaticamente o observador, quem loga , é o observador 1
     private Usuario observador;// Futura: implentar uma entrada para Observador 2, que deve ter o cadastro 
 
-       /**
+      /**
      * Construtor principal para criar um objeto Censo completo.
-     * O código do censo é gerado automaticamente de forma sequencial.
-     *
+     * O código do censo é gerado automaticamente de forma sequencial.     *
      * @param direcaoNavegacao A direção da navegação em graus (0-360°).
      * @param velocidadeNavegacao A velocidade da embarcação em nós.
      * @param velocidadeVento A velocidade do vento em nós.
@@ -174,15 +170,7 @@ public class Censo {
         return leiturasInstantaneas;
     }           
     //SETERS
-    public void setData(LocalDate data) {
-        this.data = data;
-    }
-
-    public void setHora(LocalTime hora) {
-        this.hora = hora;
-    }
-
-    public void setDirecaoNavegacao(double direcaoNavegacao) {
+      public void setDirecaoNavegacao(double direcaoNavegacao) {
         this.direcaoNavegacao = direcaoNavegacao;
     }
 
@@ -242,9 +230,12 @@ public class Censo {
      * 
      *  @return Uma String multi-linha com todos os detalhes do censo.
      */
-    
     @Override
     public String toString() {
+        // Formatadores para deixar a data e hora em formato conhecido
+        DateTimeFormatter formatadorData = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+        DateTimeFormatter formatadorHora = DateTimeFormatter.ofPattern("HH:mm:ss");
+        
         StringBuilder sb = new StringBuilder();
         sb.append("============================================\n");
         sb.append("CENSO CODIGO: ").append(codigo).append("\n");
@@ -252,15 +243,15 @@ public class Censo {
         sb.append("Observador: ").append(observador.getUsername()).append("\n");
     	}
         sb.append("============================================\n");
-        //sb.append("Status: ").append(status).append("\n");
-//        if (observador != null) {
-//            sb.append("Observador: ").append(observador.getUsuario()).append("\n");
-//        }
+    if (data != null && hora != null) {
+        sb.append("Data: ").append(data.format(formatadorData)).append("\n");
+        sb.append("Hora: ").append(hora.format(formatadorHora)).append("\n");
+    }
         sb.append("~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n");
         sb.append("DADOS DE NAVEGACAO:\n");
-        sb.append("  - Lat/Lon( ): ").append(latitude).append(", ").append(longitude).append("° '\n");
-        sb.append("  - Direcao/Velocidade Nav.: ").append(direcaoNavegacao).append("° / ").append(velocidadeNavegacao).append(" nos\n");
-        sb.append("  - Direcao/Velocidade Vento: ").append(direcaoVento).append("° / ").append(velocidadeVento).append(" nos\n");
+        sb.append("  - Lat/Lon( ): ").append(latitude).append(", ").append(longitude).append("\n");
+        sb.append("  - Direcao/Velocidade Nav.: ").append(direcaoNavegacao).append("/ ").append(velocidadeNavegacao).append(" nos\n");
+        sb.append("  - Direcao/Velocidade Vento: ").append(direcaoVento).append("/ ").append(velocidadeVento).append(" nos\n");
         sb.append("~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n");
 
         sb.append("=> LEITURAS DE AVES SEGUIDORAS:\n");
@@ -282,7 +273,7 @@ public class Censo {
         }
         
    
-    sb.append("=> LEITURAS INSTANTANEAS (Consolidado):\n");
+    sb.append("=> LEITURAS INSTANTANEAS:\n");
     if (leiturasInstantaneas.isEmpty()) {
         sb.append("  - Nenhuma ave registrada.\n");
     } else {

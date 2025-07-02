@@ -15,9 +15,6 @@ public class UsuarioView {
     private final Scanner scanner;
 
     public UsuarioView() {
-        // Nota: Em uma aplicação maior, seria ideal ter um único Scanner
-        // criado na classe Principal e passado para as Views para evitar
-        // problemas ao fechar o System.in. Para este projeto, esta abordagem funciona.
         this.scanner = new Scanner(System.in);
     }
     
@@ -43,50 +40,62 @@ public class UsuarioView {
 
     /**
      * Solicita as credenciais de login (usuário e senha).
-     * @return um array de String contendo [username, password].
+     * @return um array de String contendo [login,senha].
      */
     public String[] solicitarCredenciais() {
         System.out.println("\n->> TELA DE LOGIN <<-");
         System.out.print("Usuario: ");
-        String username = scanner.nextLine();
+        String login = scanner.nextLine();
         System.out.print("Senha: ");
-        String password = scanner.nextLine();
-        return new String[]{username, password};
+        String senha = scanner.nextLine();
+        return new String[]{login, senha};
     }
     
     /**
      * Solicita os dados para o cadastro de um novo usuário.
-     * @return um array de String contendo [username, password, confirmPassword].
+     * @return um array de String contendo [ tipo, nome, instituicao, experiencia,login, senha,confirmarSenha].
      */
     public String[] solicitarDadosCadastro() {
-    System.out.println("\n--- CADASTRO DE NOVO USUÁRIO E OBSERVADOR ---");
-    
-    // Coleta dados do Usuário
-    System.out.print("Digite o email de acesso (login): ");
-    String login = scanner.nextLine();
-    System.out.print("Digite a senha: ");
-    String senha = scanner.nextLine();
-    
-    // Coleta dados do Observador
-    System.out.print("Digite o nome completo do observador: ");
-    String nome = scanner.nextLine();
-    System.out.print("Digite a instituica (ex: UFRGS, ICMBio): ");
-    String instituicao = scanner.nextLine();
-    System.out.print("Digite o nivel de experiencia (ex: Iniciante, Avancado): ");
-    String experiencia = scanner.nextLine();
-    
-    // Pergunta o tipo de usuário
-    System.out.println("Qual o tipo deste usuario:");
-    System.out.println("1. Administrador");
-    System.out.println("2. Observador Comum");
-    System.out.print("Opção: ");
-    String tipo = scanner.nextLine();
-    
-    return new String[]{login, senha, nome, instituicao, experiencia, tipo};
-}
+        System.out.println("\n--- CADASTRO DE NOVO USUARIO E OBSERVADOR ---");
+        
+        //#4.Pergunta o tipo de usuário
+        System.out.println("Qual o tipo deste usuario:");
+        System.out.println("1. Administrador");
+        System.out.println("2. Observador Comum");
+        System.out.print("Opcao: ");
+        String tipo = scanner.nextLine();
+        
+        //#1. Coleta dados do Observador
+        System.out.print("Digite o nome completo do observador: ");
+        String nome = scanner.nextLine();
+        System.out.print("Digite a instituicao (ex: IFRS, FURG, UFRGS, ICMBio: ");
+        String instituicao = scanner.nextLine();
+        System.out.println("Selecione o nivel de experiencia do observador:");
+        System.out.println("1. Experiencia com Aves e Embarques");
+        System.out.println("2. Sem Experiencia");
+        System.out.println("3. Experiencia com Embarques (mas nao com aves)");
+        System.out.println("4. Experiencia com Aves (mas nao embarcado)");
+        System.out.print("Opcao de experiencia: ");
+        String experienciaOpcao = scanner.nextLine();
+       
+        
+        
+        //#2. Coleta dados do Usuário
+        System.out.print("Digite o email de acesso (login): ");
+        String login = scanner.nextLine();
+        System.out.print("Digite a senha: ");
+        String senha = scanner.nextLine();
+
+        //#3.Confirme a senha 
+        System.out.print("Confirme a senha: ");
+        String confirmarSenha = scanner.nextLine();
+
+
+        return new String[]{tipo, nome, instituicao, experienciaOpcao,login, senha,confirmarSenha};
+    }
 
     /**
-     * Exibe uma mensagem genérica para o usuário.
+     * Exibe uma mensagem  para o usuário.
      * @param mensagem A mensagem a ser exibida.
      */
     public void exibirMensagem(String mensagem) {

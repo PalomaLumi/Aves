@@ -36,9 +36,8 @@ public class CensoView {
         System.out.println("2. Listar todos os censos");
         System.out.println("3. Pesquisar censo por codigo");
         System.out.println("4. Editar censo");
-        System.out.println("5. Excluir censo");
-        //System.out.println("6. Cancelar censo");
-        System.out.println("7. Listar especies pre-cadastradas");
+        System.out.println("5. Excluir censo");        
+        System.out.println("6. Listar especies pre-cadastradas");
         System.out.println("0. Sair");
         System.out.print("Escolha uma opcao: ");
         try {

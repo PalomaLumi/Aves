@@ -30,7 +30,7 @@ public class CensoDAO implements OperacoesDAO<Censo> {
 
     // Construtor privado para Singleton
     public CensoDAO() {
-        // Pode pré-carregar alguns censos de exemplo aqui se quiser
+        // Pode deixar pre cadastrado?
     }
 
 ///----
