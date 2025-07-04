@@ -10,7 +10,6 @@ import java.util.Objects;
 import java.util.ArrayList;
 
 /**
- * VAMOS TENTAR
  *Esta classe encapsula aos dados coletados  nos censos realizados a cada uma hora durante a navegação
  * Sao tomados dados oceanograficose parametros de navegação, e após são realizados os censos para identificação e contagem das aves.
  * NAO IMPLEMENTEI , MAS DEPOIS PENSEI MELHOR E DADOS DE NAVEGAÇÃO DEVEM SER UMA CLASSE SEPARADA 
