@@ -7,7 +7,7 @@ import java.util.Collections;
 /**
  * DAO para gerenciar operações CRUD de objetos Especies.
  * Inclui uma lista pré-cadastrada de espécies para testes.
- * Futuramente, esta lista pode ser modificada apenas por usuários admin.
+ * Futuramente, esta lista pode ser modificada apenas por usuários admin e deve ser comparada com nomes de entrada de especie?
  * * @author lumi
  */
 public class EspeciesDAO implements OperacoesDAO<Especies> {
@@ -74,6 +74,7 @@ public class EspeciesDAO implements OperacoesDAO<Especies> {
      * @param novosDados O objeto Especies com os novos dados.
      * @return true se a edição foi bem-sucedida, false caso contrário.
      */
+    // MANTIVE AQUI , MAS AINDA NAO IMPLEMENTEI USO, SOMENTE PRA ADMIN
     public boolean editar(String nomeCientifico, Especies novosDados) {
         Especies especieExistente = buscar(nomeCientifico);
         if (especieExistente != null) {

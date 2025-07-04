@@ -6,7 +6,7 @@ import java.util.ArrayList;
 /**
  * Interface genérica para operações de Data Access Object (DAO).
  * Define as operações básicas de CRUD (Create, Read, Update, Delete).
- * * @author 2024020183
+ * @author 2024020183
  * @param <T> O tipo de objeto que o DAO irá gerenciar.
  */
 public interface OperacoesDAO <T> {

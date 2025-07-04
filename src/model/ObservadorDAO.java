@@ -3,14 +3,15 @@ package model;
 
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.HashMap;
 
 /**
  * DAO para gerenciar operações CRUD de objetos Observador.
- * * @author 2024020183
+ * @author lumi
  */
 public class ObservadorDAO implements OperacoesDAO<Observador> {
-     private final ArrayList<Observador> observadores = new ArrayList<>();
-     
+    private final HashMap<String, Observador> observadoresRegistrados = new HashMap<>();
+        
     // Singleton pattern para garantir uma única instância do ObservadorDAO
     private static ObservadorDAO instance;
     public static ObservadorDAO getInstance () {
@@ -23,62 +24,55 @@ public class ObservadorDAO implements OperacoesDAO<Observador> {
     private ObservadorDAO() {
         // Construtor privado para Singleton
     }
+
+    public HashMap<String, Observador> getObservadoresRegistrados() {
+        return observadoresRegistrados;
+    }
      
-    @Override
-    public void inserir(Observador o) {
-         observadores.add(o);
+    /**
+    * O método de cadastro. 
+     * @param login
+     * @param senha
+     * @param tipo
+     * @param nome
+     * @param instituicao
+     * @param experiencia
+    * @return true se o cadastro foi bem-sucedido, false se o login já existe.
+    */
+    public boolean cadastrarObservador(String login, String senha, TipoUsuario tipo, String nome, String instituicao, ExObservador experiencia) {
+        if (observadoresRegistrados.containsKey(login.toLowerCase())) {
+        return false; // Login já existe
+        }
+        // 1. Cria primeiro o objeto de conta com os dados de segurança
+        Usuario novaConta = new Usuario(login, senha, tipo);
+
+        // 2. Cria o objeto Observador, passando a conta recém-criada
+        Observador novoObservador = new Observador(nome, instituicao, experiencia,novaConta);
+
+        // 3. Adiciona o OBSERVADOR (que contém o usuário) à lista principal
+        observadoresRegistrados.put(login.toLowerCase(), novoObservador);
+
+        return true;
     }
-    
+
     @Override
-    public boolean pesquisar(Observador o) {
-        return observadores.contains(o);
+    public void inserir(Observador t) {
+        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
     }
-  
+
+    @Override
+    public boolean excluir(Observador t) {
+        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+    }
+
+    @Override
+    public boolean pesquisar(Observador t) {
+        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+    }
+
     @Override
     public Observador buscar(Object o) {
-        if (o instanceof String) { // Buscar por nome do observador
-            String nome = (String) o;
-            for (Observador obs : observadores) {
-                if (obs.getNome().equalsIgnoreCase(nome)) {
-                    return obs;
-                }
-            }
-        } else if (o instanceof Usuario) { // Buscar por usuário associado
-            Usuario user = (Usuario) o;
-            for (Observador obs : observadores) {
-                if (obs.getUsuario() != null && obs.getUsuario().equals(user)) {
-                    return obs;
-                }
-            }
-        }
-        return null; // Retorna null se não encontrar ou tipo de busca inválido
-    }
-    
-    /**
-     * Lista todos os observadores cadastrados.
-     * @return Uma lista imutável de Observador.
-     */
-    public ArrayList<Observador> listar() {
-        return new ArrayList<>(observadores); // Retorna uma cópia
+        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
     }
 
-    /**
-     * Edita os dados de um observador existente, buscando pelo seu nome.
-     * @param nomeObservador O nome do observador a ser editado.
-     * @param novosDados O objeto Observador com os novos dados.
-     * @return true se a edição foi bem-sucedida, false caso contrário.
-     */
-    public boolean editar(String nomeObservador, Observador novosDados) {
-        Observador obsExistente = buscar(nomeObservador);
-        if (obsExistente != null) {
-            obsExistente.setObservador(novosDados);
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    public boolean excluir(Observador o) {
-        return observadores.remove(o);
-    }
 }

@@ -4,8 +4,8 @@ package model;
 import java.util.Objects;
 
 /**
- * Representa uma espécie de ave marinha com seus dados científicos e geográficos.
- * * @author lumi
+ * Representa uma espécie de ave marinha com seus nomes popular e científico e limites de distribuição latitudinal
+ *  *  @author lumi
  */
 public class Especies {
     private String nomeCientifico;

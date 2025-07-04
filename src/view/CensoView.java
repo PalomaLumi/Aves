@@ -15,9 +15,9 @@ import model.Usuario;
 
 /**
  * Classe responsavel pela interacao com o usuario (console).
- * Exibe menus, solicita dados e mostra resultados.
+ * Exibe menus, solicita dados e mostra resultados relacionados ao censo.
  * Nao contem nenhuma regra de negocio ou acesso direto ao DAO.
- *  @author lumi
+ * @author lumi
  */
 public class CensoView {
     private final Scanner scanner;
@@ -51,7 +51,7 @@ public class CensoView {
     }
 
     /**
-     * Exibe uma lista de censos formatada no console.
+     * Exibe uma lista de censos no console.
      * @param censos A lista de objetos Censo a ser exibida.
      */
     public void exibirListaDeCensos(ArrayList<Censo> censos) {
@@ -114,8 +114,8 @@ public class CensoView {
     }
     
     /**
-     * Orquestra a complexa tarefa de coletar todos os dados para um novo censo.
-     * @param observadorLogado O usuario que esta criando o censo, para associa-lo corretamente.
+     * Metodo parta coletar todos os dados para um novo censo.
+     * @param observadorLogado O usuario que esta realizando o censo, para associa-lo corretamente.
      * @return Um objeto Censo preenchido, ou null se a coleta falhar ou for cancelada.
      */
     public Censo coletarDadosCenso(Usuario observadorLogado) {
@@ -138,28 +138,30 @@ public class CensoView {
             double profundidade = scanner.nextDouble();
             scanner.nextLine(); // Limpa o buffer
 
-            // Delega a coleta de cada tipo de leitura para os metodos auxiliares
+            // SEGUIDORAS
             ArrayList<Leitura> leiturasSeguidoras = coletarLeiturasSemTimer("Seguidoras");
+
+            //CONTINUO
+            //Aqui a parte de contagem de tempo , eu deixei apenas segundos para poder rodar o teste, a linha comentada seria a real 
             //ArrayList<Leitura> leiturasContinuo = coletarLeiturasComTimer("Censo Continuo", 10,TimeUnit.MINUTES);
             ArrayList<Leitura> leiturasContinuo = coletarLeiturasComTimer("Censo Continuo", 5,TimeUnit.SECONDS);// apenas para testar 
-            
-            
-            ArrayList<Leitura> leiturasInstantaneasTotal = new ArrayList<>();
+            // INSTANTANEO 
+
+            ArrayList<ArrayList<Leitura>> leiturasInstantaneasAgrupadas = new ArrayList<>();
             System.out.println("\n->>> PREPARANDO PARA AS 10 LEITURAS INSTANTANEAS DE 1 MINUTO <<<-");
             for (int i = 1; i <= 10; i++) {
                 System.out.println("\nPressione ENTER para iniciar a Leitura Instantanea " + i + "/10...");
                 //scanner.nextLine();
                 //ArrayList<Leitura> leiturasDoMinuto = coletarLeiturasComTimer("Leitura Instantanea " + i + "/10", 1,TimeUnit.MINUTES):
                 ArrayList<Leitura> leiturasDoMinuto = coletarLeiturasComTimer("Leitura Instantanea " + i + "/10", 5,TimeUnit.SECONDS);
-              
-                
-                leiturasInstantaneasTotal.addAll(leiturasDoMinuto);
+                          
+                leiturasInstantaneasAgrupadas.add(leiturasDoMinuto);
             }
             
             System.out.println("\n-X- FIM DE TODAS AS LEITURAS -X-");
 
             // Retorna o objeto Censo completo, incluindo o observador que o criou
-            return new Censo(direcaoNavegacao, velocidadeNavegacao, velocidadeVento, direcaoVento, pressao, latitude, longitude, profundidade,  observadorLogado,leiturasSeguidoras, leiturasContinuo, leiturasInstantaneasTotal);
+            return new Censo(direcaoNavegacao, velocidadeNavegacao, velocidadeVento, direcaoVento, pressao, latitude, longitude, profundidade,  observadorLogado,leiturasSeguidoras, leiturasContinuo, leiturasInstantaneasAgrupadas);
 
         } catch (InputMismatchException e) {
             exibirMensagem("Erro de entrada: Por favor, digite um numero valido para os campos numericos.");
@@ -168,24 +170,39 @@ public class CensoView {
         }
     }
 
-    // Metodo auxiliar privado para leituras sem timer
+    // Metodo auxiliar privado para leituras sem timer, no caso seria para coletar os dados das aves seguidoras 
     private ArrayList<Leitura> coletarLeiturasSemTimer(String tipoLeitura) {
         ArrayList<Leitura> leituras = new ArrayList<>();
         System.out.println("\n->> Leitura de Aves (" + tipoLeitura + ") <<-");
         System.out.println("(Digite 'fim' no nome da especie para finalizar esta leitura)");
+       
         while (true) {
             System.out.print("Nome da especie: ");
             String especie = scanner.nextLine();
             if (especie.equalsIgnoreCase("fim")) break;
+            if (especie.isEmpty()) {
+            // Limpa qualquer outra leitura que possa ter sido adicionada antes
+            //leituras.clear(); 
+            // Adiciona um único registro que significa "zero aves"
+            leituras.add(new Leitura("NA", 0));
+            // Quebra o loop, finalizando a coleta para esta sessão
+           break; 
+            }
+            
             System.out.print("Contagem para '" + especie + "': ");
-            int contagem = scanner.nextInt();
-            scanner.nextLine();
-            leituras.add(new Leitura(especie, contagem));
+            try {
+                int contagem = scanner.nextInt();
+                scanner.nextLine();
+                leituras.add(new Leitura(especie, contagem));
+            } catch (InputMismatchException e) {
+                System.out.println("ERRO: Contagem inválida. Por favor, insira um número.");
+                scanner.nextLine();
+            }
         }
         return leituras;
     }
 
-   
+     // Metodo auxiliar privado para leituras com timer, no caso seria para coletar os dados nos censos continuos e instantaneos
     private ArrayList<Leitura> coletarLeiturasComTimer(String tipoLeitura, long duracao, TimeUnit unit) {
         ArrayList<Leitura> leituras = new ArrayList<>();
         long duracaoMillis = unit.toMillis(duracao);
@@ -199,9 +216,16 @@ public class CensoView {
             try {
                 if (System.in.available() > 0) {
                     String especie = scanner.nextLine();
+                    
                     if (especie.equalsIgnoreCase("fim")) {
                         System.out.println("Leitura finalizada pelo usuario.");
                         break;
+                    }
+                    if (especie.isEmpty()) {
+                    //leituras.clear();
+                    leituras.add(new Leitura("NA", 0));
+                    //System.out.println("Registro de 'Nenhuma ave' computado.");
+                    //break; // Sai do loop do timer, pois a observação terminou.
                     }
                     System.out.print("Contagem para '" + especie + "': ");
                     int contagem = scanner.nextInt();
@@ -209,7 +233,7 @@ public class CensoView {
                     leituras.add(new Leitura(especie, contagem));
                     System.out.print("Proxima especie: ");
                 }
-                Thread.sleep(100); // Pausa para nao sobrecarregar a CPU
+                Thread.sleep(100); // Pausa
             } catch (IOException | InterruptedException e) {
                 exibirMensagem("Ocorreu um erro durante a coleta: " + e.getMessage());
                 break;

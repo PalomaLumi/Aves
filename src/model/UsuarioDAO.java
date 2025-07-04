@@ -22,8 +22,8 @@ public class UsuarioDAO implements OperacoesDAO<Usuario> {
         return instance;
     }
     public UsuarioDAO() {// para testar as permissoes 
-    Observador adminProfile = new Observador("Admin do Sistema","Sistema", ExObservador.AveEmb);
-    usuarios.add(new Usuario("admin", "admin123", TipoUsuario.ADMIN, adminProfile));
+    //Observador adminProfile = new Observador("Admin do Sistema","Sistema", ExObservador.AveEmb);
+    usuarios.add(new Usuario("admin", "admin123", TipoUsuario.ADMIN));
     }
 
     @Override
@@ -38,7 +38,7 @@ public class UsuarioDAO implements OperacoesDAO<Usuario> {
     
     @Override
     public boolean pesquisar(Usuario u) {
-        // A pesquisa genérica pode simplesmente verificar se o objeto existe na lista
+        //verificar se o objeto existe na lista
         return usuarios.contains(u);
     }
 
@@ -74,21 +74,14 @@ public class UsuarioDAO implements OperacoesDAO<Usuario> {
      * @param login e mail do cadastro
      * @param senha senha do cadastro
      * @param tipo se é administrador ou apenas observador
-     * @param nome nome
-     * @param instituicao instituicao de vinculo
-     * @param experiencia qual grau de experiencia 
      * @return dados do usuario cadastrado
      */
-    public boolean cadastrar(String login, String senha, TipoUsuario tipo, String nome, String instituicao, ExObservador experiencia) {
+    public boolean cadastrar(String login, String senha, TipoUsuario tipo) {
        if (buscar(login) != null) {
            return false; // Usuário já existe.
        }
-
-       // 1. Cria primeiro o objeto de perfil do observador
-       Observador novoPerfil = new Observador(nome, instituicao, experiencia);
-
        // 2. Cria o objeto de usuário, passando o perfil recém-criado
-       Usuario novoUsuario = new Usuario(login, senha, tipo, novoPerfil);
+       Usuario novoUsuario = new Usuario(login, senha, tipo);
 
        // 3. Insere o usuário (que contém o perfil) na lista
        this.inserir(novoUsuario);

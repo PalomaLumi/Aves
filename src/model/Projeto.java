@@ -5,7 +5,7 @@
 package model;
 
 /**
- *Apenas o adm cadastra projeto
+ *Apenas o adm cadastra projeto,AINDA NAO IMPLEMENTEI 
  * @author lumi
  */
 public class Projeto {

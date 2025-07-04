@@ -8,6 +8,7 @@ import model.UsuarioDAO;
 import view.UsuarioView;
 import model.TipoUsuario; 
 import model.ExObservador; 
+import model.ObservadorDAO;
 /**
  * Controler responsavel por gerenciar a autenticacao e
  * cadastro de usuarios/observadores. Atua como intermediário entre UsuarioView (que interage com o usuário)
@@ -17,10 +18,12 @@ import model.ExObservador;
 public class UsuarioControler {
     private final UsuarioDAO usuarioDAO;
     private final UsuarioView usuarioView;
+    private final ObservadorDAO observadorDAO;
 
     public UsuarioControler() {
         this.usuarioDAO = UsuarioDAO.getInstance();
         this.usuarioView = new UsuarioView();
+        this.observadorDAO = ObservadorDAO.getInstance();
     }
     /**
      * Inicia o fluxo de autenticacao, exibindo o menu de 1 login/2 cadastro.
@@ -28,22 +31,21 @@ public class UsuarioControler {
      * ou decida sair do programa.
      * @return O objeto Usuario que foi autenticado, ou null se o usuario optou por sair ou algo no cadastro estiver incorreto.
      */
-    public Usuario iniciar() {
+    public Usuario iniciar()   {
         while (true) {
             int opcao = usuarioView.exibirMenuAutenticacao();
             
             switch (opcao) {
-                case 1 -> {
-                    // Fazer Login
+                case 1 -> {// Fazer Login                    
                     Usuario usuarioLogado = processarLogin();
                     // Se o login for bem-sucedido, o usuario é retornado e o loop encerra.
                     if (usuarioLogado != null) {
                         return usuarioLogado;
                     }
-                    // Se o login falhar, o break faz o loop continuar.
                 }
-                case 2 -> // Cadastrar Novo Usuario
+                case 2 ->// Cadastrar Novo Usuario
                     processarCadastro();
+                    
                 // Após o cadastro, o break faz o loop continuar para o menu de login.
 
                 case 0 -> {
@@ -128,10 +130,11 @@ public class UsuarioControler {
         }
 
         // 6. Chama método do DAO com todos os dados
-        boolean sucesso = usuarioDAO.cadastrar(login, senha, tipo, nome, instituicao, experienciaEnum);
+        boolean sucesso = observadorDAO.cadastrarObservador(login, senha, tipo, nome, instituicao, experienciaEnum);
+        boolean sucesso1 = usuarioDAO.cadastrar(login, senha,tipo);
 
         // 7. Informa o resultado para a View
-        if (sucesso) {
+        if (sucesso&&sucesso1) {
             usuarioView.exibirMensagem("Usuario '" + login + "' cadastrado com sucesso!");
         } else {
             usuarioView.exibirMensagem("Falha no cadastro. O login '" + login + "' ja esta em uso.");

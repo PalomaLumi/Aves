@@ -30,10 +30,10 @@ public class UsuarioView {
         System.out.print("Escolha uma opcao: ");
         try {
             int opcao = scanner.nextInt();
-            scanner.nextLine(); // Limpa o buffer do teclado
+            scanner.nextLine(); 
             return opcao;
         } catch (InputMismatchException e) {
-            scanner.nextLine(); // Limpa o buffer em caso de erro
+            scanner.nextLine(); 
             return -1; // Retorna um valor que indica opção inválida
         }
     }
@@ -48,7 +48,7 @@ public class UsuarioView {
         String login = scanner.nextLine();
         System.out.print("Senha: ");
         String senha = scanner.nextLine();
-        return new String[]{login, senha};
+        return new String[]{login, senha};// AQUI TENTEI IMPLEMENTAR O HASH,
     }
     
     /**
@@ -58,38 +58,37 @@ public class UsuarioView {
     public String[] solicitarDadosCadastro() {
         System.out.println("\n--- CADASTRO DE NOVO USUARIO E OBSERVADOR ---");
         
-        //#4.Pergunta o tipo de usuário
-        System.out.println("Qual o tipo deste usuario:");
+        //#1.Pergunta o tipo de usuário
+        System.out.println("\nQual o tipo deste usuario:");
         System.out.println("1. Administrador");
         System.out.println("2. Observador Comum");
         System.out.print("Opcao: ");
         String tipo = scanner.nextLine();
         
-        //#1. Coleta dados do Observador
+        //#2. Coleta dados do Observador
         System.out.print("Digite o nome completo do observador: ");
         String nome = scanner.nextLine();
-        System.out.print("Digite a instituicao (ex: IFRS, FURG, UFRGS, ICMBio: ");
+        System.out.print("\nDigite a instituicao (ex: IFRS, FURG, UFRGS, ICMBio: ");
         String instituicao = scanner.nextLine();
         System.out.println("Selecione o nivel de experiencia do observador:");
-        System.out.println("1. Experiencia com Aves e Embarques");
-        System.out.println("2. Sem Experiencia");
-        System.out.println("3. Experiencia com Embarques (mas nao com aves)");
-        System.out.println("4. Experiencia com Aves (mas nao embarcado)");
+        System.out.println("    1. Experiencia com Aves e Embarques");
+        System.out.println("    2. Sem Experiencia");
+        System.out.println("    3. Experiencia com Embarques (mas nao com aves)");
+        System.out.println("    4. Experiencia com Aves (mas nao embarcado)");
         System.out.print("Opcao de experiencia: ");
         String experienciaOpcao = scanner.nextLine();
        
-        
-        
-        //#2. Coleta dados do Usuário
+        //#3. Coleta dados do Usuário
         System.out.print("Digite o email de acesso (login): ");
         String login = scanner.nextLine();
         System.out.print("Digite a senha: ");
         String senha = scanner.nextLine();
 
-        //#3.Confirme a senha 
+        //#4.Confirme a senha 
         System.out.print("Confirme a senha: ");
         String confirmarSenha = scanner.nextLine();
-
+        
+        //#4.retorna com os dados
 
         return new String[]{tipo, nome, instituicao, experienciaOpcao,login, senha,confirmarSenha};
     }

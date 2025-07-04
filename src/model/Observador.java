@@ -4,7 +4,7 @@ package model;
 /**
  * Representa um observador que realiza os censos.
  * Contém informações como nome, experiência, instituição e o usuário associado.
- * * @author 2024020183
+ * * @author lumi
  */
 public class Observador {
     private String nome;
@@ -19,13 +19,14 @@ public class Observador {
      * @param instituicao
      * @param experiencia
      */
-    public Observador(String nome, String instituicao, ExObservador experiencia) {
+    public Observador(String nome, String instituicao, ExObservador experiencia,Usuario usuario) {
         this.nome = nome;
         this.usuario = usuario;
         this.experiencia= experiencia; // número de vezes que já embarcou       
         this.instituicao=instituicao;
     }
     
+    //PENSEI , PODE SER CADASTRADO PARA USUARIO COMUM...EMBARCADO QUE CONHEÇA O METODO???
      public Observador(String nome, Usuario usuario) {
         this.nome = nome;
         this.usuario = usuario;
@@ -70,6 +71,7 @@ public class Observador {
      * Atualiza os dados do observador com base em um novo objeto Observador.
      * @param novosDados O objeto Observador contendo os novos dados.
      */
+    //NAO APLIQUEI AINDA , PARA EDICAO DOS CADASTROS 
     public void setObservador(Observador novosDados) {
         this.nome = novosDados.getNome();
         this.experiencia = novosDados.getExperiencia();
@@ -81,8 +83,5 @@ public class Observador {
     public String toString() {
         return "Observador{" + "nome='" + nome + '\'' + ", experiencia=" + experiencia + ", instituicao='" + instituicao + '\'' + '}';
     }
-
-    int getCodigo() {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
-    }
+   
 }

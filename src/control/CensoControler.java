@@ -76,9 +76,9 @@ import model.TipoUsuario;
     //#1.
     private void registrarNovoCenso() {
         view.exibirMensagem("\n--- Registrar Novo Censo ---");
-        // Passa o usuário logado para o método de coleta,
-        // garantindo que o censo seja associado ao seu criador.
-        Censo novoCenso = view.coletarDadosCenso(this.usuarioLogado);
+        
+    // Passa o usuário logado para o método de coleta, garantindo que o censo seja associado ao seu criador.        
+    Censo novoCenso = view.coletarDadosCenso(this.usuarioLogado);
 
         if (novoCenso != null) {
             censoDAO.inserir(novoCenso);
@@ -147,9 +147,9 @@ import model.TipoUsuario;
         return;
     }   
     // 3. Se o usuário for um ADMIN
-    int codigo = view.solicitarCodigo("Digite o código do censo a excluir: ");
+    int codigo = view.solicitarCodigo("Digite o codigo do censo que deseja excluir: ");
     if (codigo == -1) {
-        view.exibirMensagem("Entrada de código inválida.");
+        view.exibirMensagem("Entrada de codigo invalida.");
         return;
     }
     
@@ -157,7 +157,7 @@ import model.TipoUsuario;
     
     if (censoParaExcluir != null) {
         if (censoDAO.excluir(censoParaExcluir)) {
-            view.exibirMensagem("Censo excluido com sucesso!");
+            view.exibirMensagem("Censo EXCLUIDO com sucesso!");
         } else {
             view.exibirMensagem("Falha ao excluir censo.");
         }

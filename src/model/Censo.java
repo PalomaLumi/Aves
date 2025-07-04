@@ -17,9 +17,9 @@ import java.util.ArrayList;
  */
 
 public class Censo {
-   /**
-     * Contador estático para garantir que cada novo censo receba um código único.
-     */
+    /**
+    * Contador estático para garantir que cada novo censo receba um código único.
+    */
     private static int proximoCodigo = 1; // Para gerar codigos unicos
     private final int codigo; // Adicionar um código unico para cada censo
     private final LocalDate data;
@@ -34,10 +34,10 @@ public class Censo {
     private double profundidade;
     private ArrayList<Leitura> leiturasSeguidoras = new ArrayList<>();
     private ArrayList<Leitura> leiturasContinuo = new ArrayList<>();
-    private ArrayList<Leitura> leiturasInstantaneas = new ArrayList<>();
+    private ArrayList<ArrayList<Leitura>> leiturasInstantaneas = new ArrayList<>();
     
    //A classe usuario é automaticamente o observador, quem loga , é o observador 1
-    private Usuario observador;// Futura: implentar uma entrada para Observador 2, que deve ter o cadastro 
+    private Usuario observador;// Futuro: implentar uma entrada para Observador 2, que deve ter o cadastro 
 
       /**
      * Construtor principal para criar um objeto Censo completo.
@@ -57,7 +57,7 @@ public class Censo {
      */
     public Censo(double direcaoNavegacao, double velocidadeNavegacao, double velocidadeVento,
                  double direcaoVento, double pressao, double latitude, double longitude,
-                 double profundidade, Usuario observador, ArrayList<Leitura> leiturasSeguidoras, ArrayList<Leitura> leiturasContinuo, ArrayList<Leitura> leiturasInstantaneas) {
+                 double profundidade, Usuario observador, ArrayList<Leitura> leiturasSeguidoras, ArrayList<Leitura> leiturasContinuo, ArrayList<ArrayList<Leitura>> leiturasInstantaneas) {
         this.codigo = proximoCodigo++;
         
         // dados coletados na cabine 
@@ -74,11 +74,7 @@ public class Censo {
         this.observador = observador; 
         // dados coletados do tijupa
         this.leiturasSeguidoras = leiturasSeguidoras;
-        this.leiturasContinuo = leiturasContinuo;
-        //this.statusCenso = "Finalizado"; // Não consegui implementar o status ... mas ok por enquanto
-
-	// Se as listas recebidas não forem nulas, nós as usamos.
-        // Se forem, nossos atributos já foram inicializados com listas vazias
+        this.leiturasContinuo = leiturasContinuo;        
         if (leiturasSeguidoras != null) {
             this.leiturasSeguidoras = leiturasSeguidoras;
         }
@@ -90,7 +86,7 @@ public class Censo {
         }      
     }
      
-    // Getters e Setters
+    // Getters---embora nao usado neste momento, acredito que é util ter apenas o getters destes dados .... futuramente para busca ?
     /**
      * Retorna o código único deste censo.
      * @return o código do censo.
@@ -122,11 +118,7 @@ public class Censo {
     public LocalTime getHora() {
         return hora;
     }
-    
-     /**
-     * Retorna o observador que registrou este censo.
-     * @return 
-     */
+         
     public double getDirecaoNavegacao() {
         return direcaoNavegacao;
     }
@@ -166,10 +158,12 @@ public class Censo {
     public ArrayList<Leitura> getLeiturasContinuo() { 
         return leiturasContinuo; 
     }
-    public ArrayList<Leitura> getLeiturasInstantaneas() { 
+
+    public ArrayList<ArrayList<Leitura>> getLeiturasInstantaneas() {
         return leiturasInstantaneas;
-    }           
-    //SETERS
+    }
+  
+    //SETERS, mantive, mas nao tem tbm aplicação neste sistema, no caso poderia futuramente ter aplicaçãoo para ajustes de dados pelo ADMIN, em caso de anotaçoes equivocadas???
       public void setDirecaoNavegacao(double direcaoNavegacao) {
         this.direcaoNavegacao = direcaoNavegacao;
     }
@@ -204,9 +198,8 @@ public class Censo {
  
     /**
      * Atualiza os dados deste Censo com base nas informações de outro objeto Censo.
-     * Este método é ideal para operações de edição, pois preserva o código,
-     * o status e o observador originais.
-     *
+     * Metodo pra edição pois preserva o código, data,hora e
+     * o status e o observador originais.     *
      * @param novosDados O objeto Censo contendo os novos dados a serem copiados.
      */
     public void setCenso(Censo novosDados) {
@@ -230,6 +223,7 @@ public class Censo {
      * 
      *  @return Uma String multi-linha com todos os detalhes do censo.
      */
+    // Aqui dava para melhorar ..... 
     @Override
     public String toString() {
         // Formatadores para deixar a data e hora em formato conhecido
@@ -249,21 +243,23 @@ public class Censo {
     }
         sb.append("~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n");
         sb.append("DADOS DE NAVEGACAO:\n");
-        sb.append("  - Lat/Lon( ): ").append(latitude).append(", ").append(longitude).append("\n");
+        sb.append("  - Lat/Lon( ): ").append(latitude).append("/ ").append(longitude).append("\n");
         sb.append("  - Direcao/Velocidade Nav.: ").append(direcaoNavegacao).append("/ ").append(velocidadeNavegacao).append(" nos\n");
         sb.append("  - Direcao/Velocidade Vento: ").append(direcaoVento).append("/ ").append(velocidadeVento).append(" nos\n");
+        sb.append("  - Pressao/Profundidade: ").append(pressao).append("/ ").append(profundidade).append("(m)\n");
         sb.append("~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n");
 
-        sb.append("=> LEITURAS DE AVES SEGUIDORAS:\n");
+        sb.append("=> AVES SEGUIDORAS:\n");
         if (leiturasSeguidoras.isEmpty()) {
             sb.append("  - Nenhuma ave registrada.\n");
         } else {
             for (Leitura l : leiturasSeguidoras) {
+                
                 sb.append("  - ").append(l.getEspecie()).append(": ").append(l.getContagem()).append("\n");
             }
         }
         
-        sb.append("=> LEITURAS DE CENSO CONTINUO:\n");
+        sb.append("=> CENSO CONTINUO:\n");
         if (leiturasContinuo.isEmpty()) {
             sb.append("  - Nenhuma ave registrada.\n");
         } else {
@@ -273,19 +269,25 @@ public class Censo {
         }
         
    
-    sb.append("=> LEITURAS INSTANTANEAS:\n");
+     sb.append("CENSOS INSTANTANEOS:\n");
     if (leiturasInstantaneas.isEmpty()) {
-        sb.append("  - Nenhuma ave registrada.\n");
+        sb.append("  - Nenhuma sessão de leitura instantânea foi registrada.\n");
     } else {
         for (int i = 0; i < leiturasInstantaneas.size(); i++) {
-            Leitura l = leiturasInstantaneas.get(i);
-            // Adicionamos a numeração aqui
-            sb.append("  -> Leitura ").append(i + 1).append(": ")
-              .append(l.getEspecie()).append(" =>  ").append(l.getContagem()).append(" aves\n");
+            sb.append("  -Instantaneo ").append(i + 1).append(":\n");
+            ArrayList<Leitura> leiturasDaSessao = leiturasInstantaneas.get(i);
+
+            if (leiturasDaSessao.isEmpty()) {
+                
+                sb.append("    - Especie: NA, Contagem: 0\n");
+            } else {
+                for (Leitura l : leiturasDaSessao) {
+                    sb.append("    - ").append(l.getEspecie()).append(": ").append(l.getContagem()).append(" aves\n");
+                }
+            }
         }
     }
-
-        return sb.toString();
+    return sb.toString();
     }
 
 
@@ -294,9 +296,18 @@ public class Censo {
         return Objects.hash(codigo);
     }
 
-//    void cancelarCenso() {
-//        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
-//    }
-
-  
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null) {
+            return false;
+        }
+        if (getClass() != obj.getClass()) {
+            return false;
+        }
+        final Censo other = (Censo) obj;
+        return this.codigo == other.codigo;
+    }
 }
